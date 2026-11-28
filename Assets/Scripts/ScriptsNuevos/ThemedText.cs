@@ -11,6 +11,10 @@ using UnityEngine.UI;
 /// Los textos que ya cambian de color por otro medio (como los labels del Mixer)
 /// no necesitan este componente.
 ///
+/// Roles sobre superficies: OnSurfaceContrast es para texto sobre botones/paneles pintados con
+/// surfaceContrast (ThemedContrastSurface); OnSurfaceContrastInverse es para texto sobre botones del
+/// color OPUESTO (los que usan los colores inversos, ver "Use Inverse" en ThemedContrastSurface).
+///
 /// El color sale de UIThemeSO, así que cada asset de tema debe tener un valor
 /// que contraste con su fondo: texto claro en Tema_Oscuro y texto oscuro en
 /// Tema_Claro.
@@ -21,7 +25,8 @@ public class ThemedText : MonoBehaviour, IThemeable
     {
         TextPrimary,        // texto principal (UIThemeSO.textPrimary)
         TextSecondary,      // texto secundario/atenuado (UIThemeSO.textSecondary)
-        OnSurfaceContrast   // texto sobre superficies de contraste (UIThemeSO.onSurfaceContrast)
+        OnSurfaceContrast,  // texto sobre superficies de contraste (UIThemeSO.onSurfaceContrast)
+        OnSurfaceContrastInverse // texto sobre superficies INVERSAS, de color opuesto a las de contraste (UIThemeSO.onSurfaceContrastInverse)
     }
 
     [Tooltip("Qué color del tema usar para este texto.")]
@@ -46,6 +51,9 @@ public class ThemedText : MonoBehaviour, IThemeable
                 break;
             case ColorRole.OnSurfaceContrast:
                 graphic.color = theme.onSurfaceContrast;
+                break;
+            case ColorRole.OnSurfaceContrastInverse:
+                graphic.color = theme.onSurfaceContrastInverse;
                 break;
             default:
                 graphic.color = theme.textPrimary;

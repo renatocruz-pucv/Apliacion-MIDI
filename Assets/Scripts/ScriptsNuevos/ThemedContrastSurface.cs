@@ -30,6 +30,10 @@ public class ThemedContrastSurface : MonoBehaviour, IThemeable
              "hecho con Text en vez de con un ícono gráfico).")]
     [SerializeField] private Text textOnSurface;
 
+    [Tooltip("Usar los colores INVERSOS (surfaceContrastInverse / onSurfaceContrastInverse) en vez de " +
+             "los de contraste: para botones que deben ser del color opuesto a los de contraste normales.")]
+    [SerializeField] private bool useInverse = false;
+
     private Image surfaceImage;
 
     private void Awake() => surfaceImage = GetComponent<Image>();
@@ -40,8 +44,11 @@ public class ThemedContrastSurface : MonoBehaviour, IThemeable
     {
         if (theme == null) return;
 
-        if (surfaceImage != null) surfaceImage.color = theme.surfaceContrast;
-        if (iconOnSurface != null) iconOnSurface.color = theme.surfaceContrast;
-        if (textOnSurface != null) textOnSurface.color = theme.onSurfaceContrast;
+        Color surface = useInverse ? theme.surfaceContrastInverse : theme.surfaceContrast;
+        Color content = useInverse ? theme.onSurfaceContrastInverse : theme.onSurfaceContrast;
+
+        if (surfaceImage != null) surfaceImage.color = surface;
+        if (iconOnSurface != null) iconOnSurface.color = content;
+        if (textOnSurface != null) textOnSurface.color = content;
     }
 }

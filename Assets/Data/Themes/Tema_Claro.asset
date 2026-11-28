@@ -22,3 +22,5 @@ MonoBehaviour:
   textSecondary: {r: 1, g: 1, b: 1, a: 0.6}
   surfaceContrast: {r: 0.78823537, g: 0.78823537, b: 0.78823537, a: 1}
   onSurfaceContrast: {r: 0.2901961, g: 0.2901961, b: 0.2901961, a: 1}
+  surfaceContrastInverse: {r: 0.2901961, g: 0.2901961, b: 0.2901961, a: 1}
+  onSurfaceContrastInverse: {r: 0.7882353, g: 0.7882353, b: 0.7882353, a: 1}

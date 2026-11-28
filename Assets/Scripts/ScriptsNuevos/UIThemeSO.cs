@@ -43,4 +43,30 @@ public class UIThemeSO : ScriptableObject
              "flechas, las líneas del ícono hamburguesa). Debe leerse sobre " +
              "surfaceContrast, no sobre el fondo general.")]
     public Color onSurfaceContrast = Color.white;
+
+    [Header("Superficies INVERSAS (botones del color opuesto a las de contraste)")]
+    [Tooltip("Color de botones/paneles que deben ser lo OPUESTO a surfaceContrast: claros cuando " +
+             "surfaceContrast es oscuro, y oscuros cuando surfaceContrast es claro. Si no los ves bien, " +
+             "usa el menú del componente (⋮ > 'Calcular inversos') para rellenarlos solos.")]
+    public Color surfaceContrastInverse = new Color32(0xE6, 0xE6, 0xE6, 0xFF);
+
+    [Tooltip("Color del ÍCONO/TEXTO que va ENCIMA de surfaceContrastInverse. Es la inversa de " +
+             "onSurfaceContrast.")]
+    public Color onSurfaceContrastInverse = new Color32(0x1A, 0x1A, 0x1A, 0xFF);
+
+    /// <summary>
+    /// Rellena los dos colores inversos a partir de los de contraste (RGB invertido, mismo alfa).
+    /// Útil al crear o ajustar un asset de tema; después se pueden retocar a mano.
+    /// </summary>
+    [ContextMenu("Calcular inversos")]
+    private void ComputeInverses()
+    {
+        surfaceContrastInverse = Invert(surfaceContrast);
+        onSurfaceContrastInverse = Invert(onSurfaceContrast);
+#if UNITY_EDITOR
+        UnityEditor.EditorUtility.SetDirty(this);
+#endif
+    }
+
+    private static Color Invert(Color c) => new Color(1f - c.r, 1f - c.g, 1f - c.b, c.a);
 }
