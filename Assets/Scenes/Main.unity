@@ -1373,7 +1373,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.661}
   m_AnchorMax: {x: 0.26237178, y: 1}
-  m_AnchoredPosition: {x: 0.020904541, y: 0.20849991}
+  m_AnchoredPosition: {x: 0.020904541, y: 0.20850372}
   m_SizeDelta: {x: 0.041999817, y: 0.5609999}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &105353434
@@ -2887,6 +2887,7 @@ GameObject:
   - component: {fileID: 242221477}
   - component: {fileID: 242221479}
   - component: {fileID: 242221478}
+  - component: {fileID: 242221480}
   m_Layer: 5
   m_Name: Text (Legacy)
   m_TagString: Untagged
@@ -2955,6 +2956,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 242221476}
   m_CullTransparentMesh: 1
+--- !u!114 &242221480
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 242221476}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3947f7750f6f9a142846090dea105c08, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ThemedText
+  role: 2
 --- !u!1 &246059943
 GameObject:
   m_ObjectHideFlags: 0
@@ -5212,7 +5226,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.83753604}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0.000030517578, y: 0.7960205}
+  m_AnchoredPosition: {x: 0.000061035156, y: 0.7960205}
   m_SizeDelta: {x: -0.000030517578, y: -1.9998016}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &468271182
@@ -7728,7 +7742,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.28, y: 0.02}
   m_AnchorMax: {x: 0.52461064, y: 0.18200001}
-  m_AnchoredPosition: {x: 0.796875, y: 3.9999695}
+  m_AnchoredPosition: {x: 0.796875, y: 4}
   m_SizeDelta: {x: 1.5938001, y: -10.668}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &634302624
@@ -11851,7 +11865,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.21}
   m_AnchorMax: {x: 0.293643, y: 1}
-  m_AnchoredPosition: {x: 1.0230713, y: 0.93951416}
+  m_AnchoredPosition: {x: 1.0231934, y: 0.93951416}
   m_SizeDelta: {x: 0.9998169, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1040480643
@@ -14044,7 +14058,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -49.25202, y: -0.5}
+  m_AnchoredPosition: {x: -49.252075, y: -0.5}
   m_SizeDelta: {x: -118.5, y: -13}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1264550361
@@ -17336,7 +17350,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.02, y: 0.02}
   m_AnchorMax: {x: 0.26, y: 0.18200001}
-  m_AnchoredPosition: {x: -0.00012207031, y: 3.9999695}
+  m_AnchoredPosition: {x: -0.00012207031, y: 4}
   m_SizeDelta: {x: -0.0001, y: -10.6681}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1584148316
@@ -17588,7 +17602,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 640e94830befdca4dba4e5d8647d83ea, type: 3}
+  m_Sprite: {fileID: 0}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -17618,8 +17632,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a1ae528d0c8abe047aef34930c155fda, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThemedSpriteSwap
-  darkModeSprite: {fileID: 21300000, guid: 57843e05b67738a41aa7c4f3c2891158, type: 3}
-  lightModeSprite: {fileID: 21300000, guid: 640e94830befdca4dba4e5d8647d83ea, type: 3}
+  darkModeSprite: {fileID: 21300000, guid: b27d603f17e97ab4084954a3b8599400, type: 3}
+  lightModeSprite: {fileID: 21300000, guid: 1a4f2c56ba5c40f4d8024afe459981c8, type: 3}
 --- !u!1 &1598771921
 GameObject:
   m_ObjectHideFlags: 0
@@ -18491,7 +18505,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.844636, y: 0.8272467}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -0.3430786, y: -2.5}
+  m_AnchoredPosition: {x: -0.34301758, y: -2.5}
   m_SizeDelta: {x: 0.48690033, y: 4.9999}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1746689816
