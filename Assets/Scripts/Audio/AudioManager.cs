@@ -23,6 +23,10 @@ public class AudioManager : MonoBehaviour
     [Header("Volumen maestro")]
     [SerializeField] private string masterVolumeParam = "MasterVolume";
     [SerializeField] [Range(0f, 1f)] private float initialVolume01 = 0.8f;
+
+    [Tooltip("Si el volumen master guardado es menor a esto, se ignora y se usa Initial Volume 01. " +
+             "Evita que la app abra muda por un ajuste viejo/restaurado. Poner 0 para desactivar.")]
+    [SerializeField] [Range(0f, 0.5f)] private float minRestoredMasterVolume01 = 0.1f;
     [SerializeField] private float mutedDb = -80f;
     private const float muteThreshold01 = 0.01f;
 
@@ -91,9 +95,32 @@ public class AudioManager : MonoBehaviour
         // Mientras se restauran no se vuelve a escribir el archivo (los valores por defecto
         // del Inspector no deben quedar "congelados" como si la persona los hubiera elegido).
         restoringSettings = true;
-        SetMasterVolume(AppSettings.TryGetMasterVolume(out float savedMaster) ? savedMaster : initialVolume01);
-        SetBassBoostAmount(AppSettings.TryGetBassAmount(out float savedBass) ? savedBass : initialBassAmount01);
+        bool hasSavedMaster = AppSettings.TryGetMasterVolume(out float savedMaster) && savedMaster >= minRestoredMasterVolume01;
+        float startMaster = hasSavedMaster ? savedMaster : initialVolume01;
+        bool hasSavedBass = AppSettings.TryGetBassAmount(out float savedBass);
+        float startBass = hasSavedBass ? savedBass : initialBassAmount01;
+        Debug.Log($"[AudioManager] Master inicial={startMaster:0.00} ({(hasSavedMaster ? "guardado" : "Inspector")}), " +
+                  $"Bass inicial={startBass:0.00} ({(hasSavedBass ? "guardado" : "Inspector")})");
+        SetMasterVolume(startMaster);
+        SetBassBoostAmount(startBass);
         restoringSettings = false;
+
+        // Unity puede ignorar AudioMixer.SetFloat hecho en Awake en algunos dispositivos
+        // (el snapshot del mixer se aplica después). Se vuelve a aplicar unos frames más tarde.
+        StartCoroutine(ReapplyMixerValues());
+    }
+
+    private System.Collections.IEnumerator ReapplyMixerValues()
+    {
+        for (int i = 0; i < 3; i++)
+        {
+            yield return null;
+            bool prev = restoringSettings;
+            restoringSettings = true;   // reaplicar no debe contar como cambio del usuario
+            SetMasterVolume(CurrentVolume01);
+            SetBassBoostAmount(CurrentBassAmount01);
+            restoringSettings = prev;
+        }
     }
 
     private void BuildVoicePool()

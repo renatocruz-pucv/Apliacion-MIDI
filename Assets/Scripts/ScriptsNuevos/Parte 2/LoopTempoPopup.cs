@@ -35,6 +35,7 @@ public class LoopTempoPopup : MonoBehaviour
 
     private float closeAt;
     private bool wired;
+    private bool wasActive;
 
     private void Awake()
     {
@@ -61,7 +62,30 @@ public class LoopTempoPopup : MonoBehaviour
 
     private void Update()
     {
-        if (panel != null && panel.activeSelf && autoCloseSeconds > 0f && Time.unscaledTime >= closeAt) Close();
+        if (panel == null) return;
+
+        bool active = panel.activeSelf;
+        if (!active) { wasActive = false; return; }
+
+        // El panel se encendió desde fuera (ej. el tutorial lo muestra a la fuerza): se coloca
+        // junto al botón y se le da el tiempo normal antes de cerrarse.
+        if (!wasActive)
+        {
+            wasActive = true;
+            if (anchorTarget != null && anchorTarget.gameObject.activeInHierarchy)
+                UIPlacement.PlaceNear(panel.transform as RectTransform, anchorTarget, gap, preferAbove);
+            closeAt = Time.unscaledTime + autoCloseSeconds;
+        }
+
+        // Mientras el tutorial está en pantalla el panel NO se cierra solo.
+        TutorialOverlay tutorial = TutorialOverlay.Instance;
+        if (tutorial != null && tutorial.IsRunning)
+        {
+            closeAt = Time.unscaledTime + autoCloseSeconds;
+            return;
+        }
+
+        if (autoCloseSeconds > 0f && Time.unscaledTime >= closeAt) Close();
     }
 
     public void Toggle()
@@ -77,6 +101,7 @@ public class LoopTempoPopup : MonoBehaviour
         panel.SetActive(true);
         UIPlacement.PlaceNear(panel.transform as RectTransform, anchorTarget, gap, preferAbove);
         closeAt = Time.unscaledTime + autoCloseSeconds;
+        wasActive = true;
     }
 
     public void Close()

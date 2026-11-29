@@ -17,10 +17,13 @@ public static class AppSettings
     public const int ChannelCount = 8;
     private const string FileName = "app_settings.json";
 
+    /// <summary>Subir este número descarta los ajustes guardados por versiones anteriores de la app.</summary>
+    private const int SchemaVersion = 2;
+
     [Serializable]
     private class Data
     {
-        public int version = 1;
+        public int version = SchemaVersion;
         public bool hasDarkMode;
         public bool darkMode;
         public float master = -1f;   // -1 = nunca guardado
@@ -28,6 +31,7 @@ public static class AppSettings
         public float tempoBpm = -1f;
         public int loopSync = -1;
         public int quantizeFirstTap = -1;    // -1 = nunca guardado, 0 = libre, 1 = sincronizado
+        public string tutorialSeen = "";     // ids de tutoriales ya vistos, separados por |
         public float[] channels = NewChannelArray();
     }
 
@@ -99,6 +103,32 @@ public static class AppSettings
     // ------------------------------------------------------------------
     // Escritura
     // ------------------------------------------------------------------
+
+    // ------------------------------------------------------------------
+    // Tutorial (qué paneles ya mostraron su explicación)
+    // ------------------------------------------------------------------
+
+    public static bool IsTutorialSeen(string id)
+    {
+        string seen = Current.tutorialSeen ?? "";
+        return seen.Contains("|" + id + "|");
+    }
+
+    public static void SetTutorialSeen(string id)
+    {
+        if (IsTutorialSeen(id)) return;
+        string seen = string.IsNullOrEmpty(Current.tutorialSeen) ? "|" : Current.tutorialSeen;
+        Current.tutorialSeen = seen + id + "|";
+        MarkDirty();
+    }
+
+    /// <summary>Hace que todos los tutoriales vuelvan a mostrarse.</summary>
+    public static void ClearTutorialSeen()
+    {
+        if (string.IsNullOrEmpty(Current.tutorialSeen)) return;
+        Current.tutorialSeen = "";
+        MarkDirty();
+    }
 
     public static void SetDarkMode(bool dark)
     {
@@ -179,6 +209,18 @@ public static class AppSettings
         }
     }
 
+    /// <summary>Borra los ajustes guardados (memoria y archivo). La app vuelve a sus valores por defecto.</summary>
+    public static void ResetAll()
+    {
+        data = new Data();
+        dirty = false;
+        try { if (File.Exists(FilePath)) File.Delete(FilePath); }
+        catch (Exception e) { Debug.LogWarning($"[AppSettings] No se pudo borrar: {e.Message}"); }
+    }
+
+    /// <summary>Ruta del archivo (para el menú del Editor).</summary>
+    public static string SettingsFilePath => FilePath;
+
     private static void Load()
     {
         data = new Data();
@@ -189,6 +231,12 @@ public static class AppSettings
 
             Data loaded = JsonUtility.FromJson<Data>(File.ReadAllText(FilePath));
             if (loaded == null) return;
+
+            if (loaded.version != SchemaVersion)
+            {
+                Debug.Log("[AppSettings] Ajustes de una versión anterior: se descartan y se usan los valores por defecto.");
+                return;
+            }
 
             // Un archivo viejo o editado a mano podría traer el arreglo con otro largo.
             float[] channels = NewChannelArray();
