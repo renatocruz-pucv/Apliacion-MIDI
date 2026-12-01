@@ -343,7 +343,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.0076238504, y: 0.89635783}
   m_AnchorMax: {x: 0.13688077, y: 0.97526306}
-  m_AnchoredPosition: {x: 1.949585, y: 0}
+  m_AnchoredPosition: {x: 1.949707, y: 0}
   m_SizeDelta: {x: -0.6730957, y: -3.505005}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &22816405
@@ -2928,7 +2928,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.030548427, y: 0.32488078}
   m_AnchorMax: {x: 0.15200001, y: 0.39800003}
-  m_AnchoredPosition: {x: -0.86001587, y: 0.74890137}
+  m_AnchoredPosition: {x: -0.8600464, y: 0.74890137}
   m_SizeDelta: {x: 2.2797012, y: -0.50499916}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &195491164
@@ -3077,7 +3077,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.030548427, y: 0.5167557}
   m_AnchorMax: {x: 0.30248445, y: 0.69}
-  m_AnchoredPosition: {x: 6.0000153, y: 0.9954834}
+  m_AnchoredPosition: {x: 6, y: 0.9954834}
   m_SizeDelta: {x: 11.4499, y: -1.7908001}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &196191746
@@ -8611,7 +8611,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.075, y: 0.097}
   m_AnchorMax: {x: 0.1277295, y: 0.944172}
-  m_AnchoredPosition: {x: 0.0045166016, y: -3.7779999}
+  m_AnchoredPosition: {x: 0.0045166016, y: -3.7779922}
   m_SizeDelta: {x: 0.009094238, y: 11.3228}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &630433633
@@ -16582,10 +16582,10 @@ MonoBehaviour:
     target: {fileID: 1435962365}
     image: {fileID: 0}
     showTargetTemporarily: 1
-  - title: Pulso / 1er toque
-    text: "El indicador marca el pulso; el bot\xF3n hace que el primer toque espere
-      al pulso."
-    target: {fileID: 828878463}
+  - title: Al Pulso / Al Instante
+    text: En Pulso al repetir el pad espera a que llegue su turno para tocar, mientras
+      que Al Instante hace que el pad suene cuando se activa su repeticion
+    target: {fileID: 1435962365}
     image: {fileID: 21300000, guid: 5e9059bd297658745aa6cc863870d79a, type: 3}
     showTargetTemporarily: 1
   - title: Detener loops
@@ -17225,7 +17225,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.025, y: 0.41000003}
   m_AnchorMax: {x: 0.15200001, y: 0.48354742}
-  m_AnchoredPosition: {x: 0.13998413, y: 0}
+  m_AnchoredPosition: {x: 0.14001465, y: 0}
   m_SizeDelta: {x: 0.27970123, y: -0.50499725}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1401762401
@@ -25508,7 +25508,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7757705099740133042, guid: 96a863a36c3ef2f49b712f6f148f23de, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 62.696484
+      value: 62.696533
       objectReference: {fileID: 0}
     - target: {fileID: 7757705099740133042, guid: 96a863a36c3ef2f49b712f6f148f23de, type: 3}
       propertyPath: m_AnchoredPosition.y
